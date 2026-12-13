@@ -7,11 +7,11 @@
   <meta name="description" content="從維港地圖探索香港地標的可旋轉 3D 模型。">
   <title>Build Hong Kong · 香港地標 3D 地圖</title>
   <link rel="stylesheet" href="vendor/maplibre-gl.css">
-  <link rel="stylesheet" href="style.72f9526c93.css">
+  <link rel="stylesheet" href="style.bc680c39ed.css">
   <link rel="icon" type="image/png" href="icon.png">
   <script defer src="vendor/maplibre-gl.js"></script>
   <script defer src="vendor/three.min.js"></script>
-  <script defer src="landmarks.39c341d33b.js"></script>
+  <script defer src="landmarks.238383a5ad.js"></script>
 </head>
 <body>
 <div class="layout">
@@ -47,6 +47,8 @@
       <button type="button" id="mode" class="utility" aria-pressed="true" aria-label="切換 2D 或 3D 地圖">3D</button>
     </div>
     <div id="map-message" class="map-message" role="status">正在載入地圖</div>
+    <div id="build-progress" class="build-progress" aria-hidden="true" hidden><i></i></div>
+    <div id="hover-name" class="hover-name" aria-hidden="true" hidden></div>
     <section id="detail" class="detail" hidden aria-live="polite">
       <div class="place-text">
         <p id="detail-meta"></p>
