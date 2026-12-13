@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" role="img" aria-label="Line sketch of the Hong Kong skyline with a ferry crossing the harbour">
+  <rect width="800" height="300" fill="#f7ecd2"/>
+  <circle cx="628" cy="118" r="62" fill="#d3241c"/>
+  <g fill="none" stroke="#1b1612" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <!-- ridge of the Peak -->
+    <path d="M18 196 C70 150 120 132 176 150 C226 104 300 96 352 132 C408 108 470 120 520 156 C590 140 690 150 782 190" stroke-width="1.6" stroke-dasharray="1 7"/>
+    <!-- low blocks -->
+    <path d="M40 232 V190 H74 V232 M74 232 V206 H104 V232" fill="#f7ecd2"/>
+    <path d="M196 232 V176 H228 V232 M446 232 V184 H474 V168 H498 V232" fill="#f7ecd2"/>
+    <path d="M700 232 V198 H728 V182 H752 V232" fill="#f7ecd2"/>
+    <!-- Two IFC -->
+    <path d="M124 232 L128 86 L136 70 L140 46 M168 232 L164 86 L156 70 L152 46 M136 70 H156 M146 70 V40 M128 86 H164" fill="none"/>
+    <path d="M124 232 L128 86 L136 70 H156 L164 86 L168 232 Z" fill="#fffaf0"/>
+    <path d="M140 70 V46 M146 70 V40 M152 70 V46 M127 120 H165 M126 156 H166 M125 192 H167" stroke-width="1.6"/>
+    <!-- HSBC -->
+    <path d="M252 232 V128 H262 V112 H298 V128 H308 V232 Z" fill="#fffaf0"/>
+    <path d="M252 152 H308 M252 178 H308 M252 204 H308 M264 232 V128 M296 232 V128" stroke-width="1.6"/>
+    <path d="M264 152 L280 140 L296 152 M264 178 L280 166 L296 178 M264 204 L280 192 L296 204" stroke-width="1.6"/>
+    <!-- Bank of China -->
+    <path d="M352 232 V150 L378 118 V232 M378 118 V84 L404 52 V232 M352 232 H404" fill="none"/>
+    <path d="M352 232 V150 L378 118 V84 L404 52 V232 Z" fill="#f6c400"/>
+    <path d="M378 232 V118 M352 150 L378 190 L352 232 M378 190 L404 150 L378 118 M378 190 L404 232 M378 84 L404 118 M398 60 V22 M404 52 V16" stroke-width="1.8"/>
+    <!-- observation wheel -->
+    <circle cx="560" cy="188" r="30" fill="#f7ecd2"/>
+    <path d="M560 158 V218 M530 188 H590 M539 167 L581 209 M581 167 L539 209 M560 188 L546 232 M560 188 L574 232" stroke-width="1.6"/>
+    <!-- waterfront -->
+    <path d="M14 232 C120 229 260 235 400 232 C540 229 680 235 786 232" stroke-width="3"/>
+    <!-- ferry -->
+    <path d="M610 262 H694 L684 276 H620 Z" fill="#fffaf0"/>
+    <path d="M624 262 V250 H680 V262 M632 250 V242 H672 V250 M652 242 V232 H660 V242" fill="#fffaf0"/>
+    <path d="M634 256 H640 M648 256 H654 M662 256 H668" stroke-width="1.6"/>
+    <!-- water -->
+    <path d="M40 258 q10 -6 20 0 t20 0 M150 276 q10 -6 20 0 t20 0 t20 0 M300 254 q10 -6 20 0 t20 0 M420 278 q10 -6 20 0 t20 0 t20 0 M520 258 q10 -6 20 0 t20 0 M716 270 q10 -6 20 0 t20 0" stroke-width="1.8"/>
+  </g>
+</svg>
