@@ -16,11 +16,11 @@
   <title>Build Hong Kong · 香港地標 3D 地圖</title>
   <link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
   <link rel="stylesheet" href="vendor/maplibre-gl.css">
-  <link rel="stylesheet" href="style.96056857c3.css">
+  <link rel="stylesheet" href="style.94a87a16e9.css">
   <link rel="icon" type="image/png" href="icon.png">
   <script defer src="vendor/maplibre-gl.js"></script>
   <script defer src="vendor/three.min.js"></script>
-  <script defer src="landmarks.b37f6c28e8.js"></script>
+  <script defer src="landmarks.b022155aa7.js"></script>
 </head>
 <body>
 <div class="layout">
@@ -86,10 +86,15 @@
     </header>
     <div id="model-stage" class="model-stage" aria-label="可旋轉建築模型">
       <p id="model-message" class="map-message" role="status" hidden></p>
+      <div class="stage-tools" role="group" aria-label="檢視控制">
+        <button type="button" id="zoom-in" aria-label="放大" title="放大">+</button>
+        <button type="button" id="zoom-out" aria-label="縮小" title="縮小">−</button>
+        <button type="button" id="reset-view" aria-label="回到這個視角的原位" title="復位">⟲</button>
+      </div>
     </div>
     <div id="model-views" class="model-views" aria-label="單體視角" hidden></div>
     <footer class="model-footer">
-      <span id="model-usage">拖曳旋轉 · 右鍵拖曳平移 · 滾輪縮放</span>
+      <span id="model-usage">拖曳旋轉 · 右鍵或 Shift 拖曳平移 · 滾輪縮放 · 雙擊對準該處</span>
       <label class="separation" id="separation-control" hidden>
         <span>展開塔體</span>
         <input id="separation" type="range" min="0" max="100" value="0">
