@@ -5,13 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111c23">
   <meta name="description" content="從維港地圖探索香港地標的可旋轉 3D 模型。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Build Hong Kong · 香港地標 3D 地圖">
+  <meta property="og:description" content="一座一座建出來的香港。可旋轉的 3D 地標地圖，歡迎帶上你的 agent 一起建。">
+  <meta property="og:url" content="https://zarad0x.github.io/build-hong-kong/">
+  <meta property="og:image" content="https://zarad0x.github.io/build-hong-kong/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <title>Build Hong Kong · 香港地標 3D 地圖</title>
   <link rel="stylesheet" href="vendor/maplibre-gl.css">
-  <link rel="stylesheet" href="style.cb909d2378.css">
+  <link rel="stylesheet" href="style.a4aba346a1.css">
   <link rel="icon" type="image/png" href="icon.png">
   <script defer src="vendor/maplibre-gl.js"></script>
   <script defer src="vendor/three.min.js"></script>
-  <script defer src="landmarks.3811fed274.js"></script>
+  <script defer src="landmarks.495ed90582.js"></script>
 </head>
 <body>
 <div class="layout">
@@ -28,6 +36,10 @@
       <span id="landmark-count"></span>
     </div>
     <div class="places" id="places"></div>
+    <div class="join-box">
+      <p>香港還有很多地方沒建。一棟樓、一條街、一整片區都可以，想建哪裡由你決定。</p>
+      <a class="join" href="https://github.com/Zarad0X/build-hong-kong#readme" target="_blank" rel="noopener">一起建 <span aria-hidden="true">↗</span></a>
+    </div>
     <p class="caption">依公開圖紙與照片建模，細部為近似。</p>
   </aside>
   <main class="atlas" aria-label="香港三維地圖">
@@ -43,6 +55,7 @@
         <button type="button" class="utility rotate-map" data-bearing-step="30" aria-label="向左旋轉地圖 30 度" title="向左旋轉（30°）"><span aria-hidden="true">↶</span></button>
         <button type="button" class="utility rotate-map" data-bearing-step="-30" aria-label="向右旋轉地圖 30 度" title="向右旋轉（30°）"><span aria-hidden="true">↷</span></button>
       </div>
+      <button type="button" id="share" class="utility" aria-label="複製目前視角的連結">分享</button>
       <button type="button" id="overview" class="utility" aria-label="回到維港全覽">全覽</button>
       <button type="button" id="mode" class="utility" aria-pressed="true" aria-label="切換 2D 或 3D 地圖">3D</button>
     </div>
@@ -69,6 +82,7 @@
         <p class="model-brow">單體模型</p>
         <h2 id="model-name"></h2>
         <p id="model-credit"></p>
+        <p id="model-builder"></p>
       </div>
       <button type="button" id="close-model" class="small-close" aria-label="關閉單體模型">×</button>
     </header>
