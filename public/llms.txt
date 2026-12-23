@@ -14,7 +14,7 @@
 ## Experience
 
 - HKUST, Division of Integrative Systems and Design — Visiting Intern, Sep 2026–present. Advisor: Prof. Yuan Liu. Structured latent representations for articulated objects.
-- CUHK-Shenzhen, GAP Lab — Research Intern, May 2026–present. Advisor: Prof. Xiaoguang Han. Articulated 3D representations, disassembly/assembly datasets, VLM-based physical-property reasoning with VLA policies.
+- CUHK-Shenzhen, GAP Lab — Research Intern, May–Nov 2026. Advisor: Prof. Xiaoguang Han. Articulated 3D representations, disassembly/assembly datasets, VLM-based physical-property reasoning with VLA policies.
 - PKU–Agibot Lab — Research Intern, Jul–Nov 2025. Advisor: Prof. Hao Dong. Co-developed FreeArtGS.
 
 ## Education

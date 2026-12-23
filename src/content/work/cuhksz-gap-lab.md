@@ -2,7 +2,7 @@
 company: "CUHK-Shenzhen"
 role: "Summer Research Intern"
 dateStart: "2026-05-01"
-dateEnd: "Present"
+dateEnd: "2026-11-30"
 draft: false
 advisor: "Prof. Xiaoguang Han"
 unit: "GAP Lab"
