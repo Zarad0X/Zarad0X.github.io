@@ -29,6 +29,6 @@ Use ISO dates such as `2026-10-24` so publication dates remain consistent across
 
 ## Assets and fonts
 
-The FreeArtGS teaser was supplied by Han Zhang. The site self-hosts Inter, Newsreader, and a Noto Serif SC subset; SIL Open Font License notices are included in `public/assets/fonts/`. The Chinese font subset covers the currently published essay; new characters fall back to the reader's system fonts. Regenerate the subset from the OFL source font when adding substantial Chinese content.
+The FreeArtGS teaser was supplied by Han Zhang. The site self-hosts Inter, Newsreader, and a Noto Serif SC subset; SIL Open Font License notices are included in `public/assets/fonts/`. The Chinese font subsets cover the currently published essays (`noto-serif-sc-letter-2026.woff2` holds only the characters the 2026 letter adds); new characters fall back to the reader's system fonts. Regenerate the subset from the OFL source font when adding substantial Chinese content.
 
 The 2026-11-05 redesign was migrated from the reviewed Sites version, retaining the original Git history and GitHub Pages deployment workflow. The Astro Nano template's original MIT license is retained in `LICENSE`.

@@ -3,7 +3,9 @@ import { getCollection } from "astro:content";
 import PageLayout from "@layouts/PageLayout.astro";
 import { chapterLabel, chapterNumber, runtimeMinutes } from "@lib/chapters";
 const allPosts = (await getCollection("blog")).filter(post => !post.data.draft);
-const posts = allPosts.filter(post => post.data.lang === "en").sort((a,b) => b.data.date.valueOf() - a.data.date.valueOf());
+// English posts, plus Chinese posts that have no English version.
+const hasEnglish = (post: (typeof allPosts)[number]) => allPosts.some(other => post.data.translationKey && other.data.translationKey === post.data.translationKey && other.data.lang === "en");
+const posts = allPosts.filter(post => post.data.lang === "en" || !hasEnglish(post)).sort((a,b) => b.data.date.valueOf() - a.data.date.valueOf());
 const years = [...new Set(posts.map(post => post.data.date.getUTCFullYear()))].sort((a,b) => b-a);
 const dateLabel = (date: Date) => new Intl.DateTimeFormat("en-US", { month:"short", day:"2-digit", timeZone:"UTC" }).format(date);
 ---
@@ -13,16 +15,16 @@ const dateLabel = (date: Date) => new Intl.DateTimeFormat("en-US", { month:"shor
     <section class="blog-year" aria-labelledby={`year-${year}`}>
       <h2 id={`year-${year}`}>{year}</h2>
       {posts.filter(post => post.data.date.getUTCFullYear() === year).map(post => {
-        const zh = allPosts.find(other => post.data.translationKey && other.data.translationKey === post.data.translationKey && other.data.lang === "zh");
+        const zh = post.data.lang === "zh" ? post : allPosts.find(other => post.data.translationKey && other.data.translationKey === post.data.translationKey && other.data.lang === "zh");
         return (
           <article class="blog-entry">
             <span class="chapter-no">{chapterLabel(chapterNumber(post, allPosts), "en")}</span>
             <time datetime={post.data.date.toISOString().slice(0,10)}>{dateLabel(post.data.date)}, {year} · Runtime {runtimeMinutes(post.body)} min</time>
             <div>
-              <h3><a href={`/blog/${post.slug}/`}>{post.data.title}</a></h3>
-              <p>{post.data.description}</p>
+              <h3 lang={post.data.lang}><a href={`/blog/${post.slug}/`}>{post.data.title}</a></h3>
+              <p lang={post.data.lang}>{post.data.description}</p>
               <div class="entry-languages">
-                <a href={`/blog/${post.slug}/`} lang="en" hreflang="en">Read in English →</a>
+                {post.data.lang === "en" && <a href={`/blog/${post.slug}/`} lang="en" hreflang="en">Read in English →</a>}
                 {zh && <a href={`/blog/${zh.slug}/`} lang="zh" hreflang="zh">阅读中文版 →</a>}
               </div>
             </div>
