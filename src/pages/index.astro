@@ -453,8 +453,6 @@ body.night .neon.igniting .nl{animation:ignite .75s calc(var(--k) * 85ms) both}
 @media (prefers-reduced-motion:reduce){ body.night .who h1,body.night .nl.flick,body.night .neon.igniting .nl{animation:none} }
 
 /* ===== easter eggs ===== */
-.leader .splice{position:absolute;z-index:3;width:min(40vmin,260px);height:auto;opacity:0;pointer-events:none;transform:translate(6%,-4%) rotate(-3deg)}
-.leader .splice.on{opacity:1}
 .sk-green{display:none}
 body.night .sk-green{display:inline;pointer-events:auto;cursor:help;outline:none}
 .sk-green .g-hit{fill:transparent}
@@ -549,8 +547,8 @@ body.night .sk-green{display:inline;pointer-events:auto;cursor:help;outline:none
 </svg>
 
 <div class="scratches" aria-hidden="true"><i></i><i></i><i></i></div>
-<div class="leader" id="leader" aria-hidden="true"><span class="x"></span><span class="y"></span><div class="ring"><span class="n" id="leaderN">3</span></div><svg class="splice" id="splice" viewBox="0 0 126 160" aria-hidden="true"><use href="#naiwa"/></svg><span class="skip" id="leaderSkip">CLICK TO SKIP</span></div>
-<script is:inline>(function(){var l=document.getElementById('leader');if(location.hash||/noleader/.test(location.search)||matchMedia('(prefers-reduced-motion: reduce)').matches)l.hidden=true;})();</script>
+<div class="leader" id="leader" aria-hidden="true"><span class="x"></span><span class="y"></span><div class="ring"><span class="n" id="leaderN">3</span></div><span class="skip" id="leaderSkip">CLICK TO SKIP</span></div>
+<script is:inline>(function(){var l=document.getElementById('leader'),seen=null;try{seen=localStorage.getItem('hz-leader')}catch(e){}if(seen||location.hash||/noleader/.test(location.search)||matchMedia('(prefers-reduced-motion: reduce)').matches){l.hidden=true;return}try{localStorage.setItem('hz-leader','1')}catch(e){}})();</script>
 <div class="skyline" aria-hidden="true"><svg id="sky" viewBox="0 0 1600 220" preserveAspectRatio="xMidYMax slice"></svg></div>
 
 <header>
@@ -1097,8 +1095,7 @@ if (!leader.hidden){
   START = 1750; let n = 3, t0 = performance.now(), dead = false;
   const finish = () => { if (dead) return; dead = true; leader.animate([{opacity:1},{opacity:0}],{duration:250}).onfinish = () => leader.hidden = true; };
   const spin = now => { if (dead) return; const e = (now - t0)/550; const k = Math.floor(e); leader.style.setProperty('--sweep', ((e%1)*360)+'deg');
-    if (3-k !== n){ n = 3-k; if (n <= 0) return finish(); leaderN.textContent = n;
-      if (n === 1){ const sp = $('#splice'); sp.classList.add('on'); setTimeout(() => sp.classList.remove('on'), 42); } }  // one frame. blink and you miss it.
+    if (3-k !== n){ n = 3-k; if (n <= 0) return finish(); leaderN.textContent = n; }
     requestAnimationFrame(spin); };
   requestAnimationFrame(spin); setTimeout(finish, 1900);
   leader.addEventListener('click', () => { finish(); dealNow(); });
