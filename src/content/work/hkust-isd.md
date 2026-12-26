@@ -8,4 +8,4 @@ advisor: "Prof. Yuan Liu"
 unit: "ISD"
 ---
 
-Leading research on structured latent representations for articulated objects, with consistent geometry, motion understanding, and synthesis across unseen configurations.
+Leading a first-author project on one learned representation of how object parts move, inferred from a few partial observations, toward real-to-sim modeling of articulated objects.
