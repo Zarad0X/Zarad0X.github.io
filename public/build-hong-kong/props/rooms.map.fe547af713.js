@@ -1,0 +1,1 @@
+window.HK_PROPS=window.HK_PROPS||{},window.HK_PROPS.rooms=window.HK_PROPS.rooms||(()=>{throw new Error("HK_PROPS.rooms is for close detail only: call it from close/*.js, and keep hk.glass for the map.")});
